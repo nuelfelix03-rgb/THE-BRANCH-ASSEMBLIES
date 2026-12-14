@@ -3,7 +3,7 @@ import os, io
 from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, send_file, abort
 from flask_login import login_required, current_user
 from app import db
-from app.models import Member, Attendance, Ministry, Event, Announcement, User, ChurchInformation, Notification
+from app.models import Member, Attendance, Ministry, Event, Announcement, User, ChurchInformation, Notification, ChurchSettings
 from app.utils.decorators import admin_required
 from app.utils.helpers import generate_member_id, save_profile_picture, delete_file
 from sqlalchemy import func
@@ -333,11 +333,26 @@ def edit_admin_profile():
         instagram = StringField('Instagram URL', validators=[Optional(), Length(max=255)])
         whatsapp = StringField('WhatsApp Number', validators=[Optional(), Length(max=20)])
         linkedin = StringField('LinkedIn URL', validators=[Optional(), Length(max=255)])
+        # Church-wide social links (stored on ChurchSettings, not on the user)
+        social_instagram = StringField('Instagram URL / Handle', validators=[Optional(), Length(max=255)])
+        social_facebook = StringField('Facebook URL / Page', validators=[Optional(), Length(max=255)])
+        social_tiktok = StringField('TikTok URL / Handle', validators=[Optional(), Length(max=255)])
+        social_youtube = StringField('YouTube URL / Handle', validators=[Optional(), Length(max=255)])
+        social_telegram = StringField('Telegram URL / Handle', validators=[Optional(), Length(max=255)])
         bio = TextAreaField('Bio', validators=[Optional()])
         profile_picture = FileField('Profile Picture', validators=[FileAllowed(['jpg', 'jpeg', 'png', 'webp'])])
         submit = SubmitField('Update Profile')
 
+    church_settings = ChurchSettings.get_settings()
     form = AdminProfileForm(obj=current_user)
+
+    if request.method == 'GET':
+        form.social_instagram.data = church_settings.social_instagram
+        form.social_facebook.data = church_settings.social_facebook
+        form.social_tiktok.data = church_settings.social_tiktok
+        form.social_youtube.data = church_settings.social_youtube
+        form.social_telegram.data = church_settings.social_telegram
+
     if form.validate_on_submit():
         current_user.position = form.position.data
         current_user.phone = form.phone.data
@@ -349,6 +364,14 @@ def edit_admin_profile():
         current_user.linkedin = form.linkedin.data
         current_user.bio = form.bio.data
 
+        # Church social links are editable from the admin profile for super admins
+        if current_user.role == 'super_admin':
+            church_settings.social_instagram = (form.social_instagram.data or '').strip() or None
+            church_settings.social_facebook = (form.social_facebook.data or '').strip() or None
+            church_settings.social_tiktok = (form.social_tiktok.data or '').strip() or None
+            church_settings.social_youtube = (form.social_youtube.data or '').strip() or None
+            church_settings.social_telegram = (form.social_telegram.data or '').strip() or None
+
         picture = request.files.get('profile_picture')
         if picture and picture.filename:
             if current_user.profile_picture:
@@ -359,7 +382,12 @@ def edit_admin_profile():
         flash('Profile updated!', 'success')
         return redirect(url_for('main.my_profile'))
 
-    return render_template('admin_profile_edit.html', form=form, profile_user=current_user)
+    return render_template(
+        'admin_profile_edit.html',
+        form=form,
+        profile_user=current_user,
+        church_settings=church_settings,
+    )
 
 
 def db_monthly_growth():
