@@ -1,0 +1,132 @@
+/* ==========================================================================
+   THE BRANCH ASSEMBLIES CMS — DESIGN TOKENS
+   Spatial UI · dark charcoal + warm brass
+   ==========================================================================
+   These tokens are additive. The primary theme variables live in style.css;
+   this file exposes the spatial token names used by newer templates and
+   bridges them onto Bootstrap 5.
+   ======================================================================== */
+
+:root,
+[data-bs-theme="dark"] {
+    /* Core surfaces */
+    --color-bg: #171812;
+    --color-bg-secondary: #1F211B;
+    --color-dark-surface: #262820;
+    --color-raised: #2C2E24;
+    --color-support-neutral: #33362C;
+    --color-support-secondary: #A3A294;
+
+    /* Accents — warm brass / bronze */
+    --color-primary-accent: #B4915F;
+    --color-secondary-accent: #D0AE7A;
+    --color-primary-soft: rgba(180, 145, 95, 0.14);
+    --color-secondary-soft: rgba(208, 174, 122, 0.12);
+
+    /* Text */
+    --color-text: #E9E7DE;
+    --color-text-muted: #A3A294;
+    --color-text-faint: #7E7D71;
+
+    /* Lines & glass */
+    --color-border: rgba(233, 231, 222, 0.10);
+    --color-border-strong: rgba(233, 231, 222, 0.16);
+    --color-glass: rgba(38, 40, 32, 0.62);
+    --color-glass-border: rgba(233, 231, 222, 0.08);
+
+    /* Depth */
+    --spatial-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --spatial-shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+    --spatial-shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+    --spatial-ring: 0 0 0 1px rgba(180, 145, 95, 0.22);
+
+    /* Radius scale */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+
+    /* Bootstrap bridge */
+    --bs-primary: #B4915F;
+    --bs-primary-rgb: 180, 145, 95;
+    --bs-secondary: #D0AE7A;
+    --bs-secondary-rgb: 208, 174, 122;
+    --bs-body-bg: var(--color-bg);
+    --bs-body-color: var(--color-text);
+    --bs-border-color: var(--color-border);
+    --bs-link-color: var(--color-secondary-accent);
+    --bs-link-color-rgb: 208, 174, 122;
+    --bs-link-hover-color: var(--color-primary-accent);
+    --bs-emphasis-color: var(--color-text);
+}
+
+[data-bs-theme="light"] {
+    --color-bg: #F3F1EA;
+    --color-bg-secondary: #E9E6DC;
+    --color-dark-surface: #262820;
+    --color-raised: #FAF8F2;
+    --color-support-neutral: #D5D1C4;
+    --color-support-secondary: #6B6A5E;
+
+    --color-primary-accent: #8A6C47;
+    --color-secondary-accent: #B4915F;
+    --color-primary-soft: rgba(138, 108, 71, 0.12);
+    --color-secondary-soft: rgba(180, 145, 95, 0.10);
+
+    --color-text: #262820;
+    --color-text-muted: #6B6A5E;
+    --color-text-faint: #8A897C;
+
+    --color-border: rgba(38, 40, 32, 0.12);
+    --color-border-strong: rgba(38, 40, 32, 0.20);
+    --color-glass: rgba(250, 248, 242, 0.72);
+    --color-glass-border: rgba(38, 40, 32, 0.08);
+
+    --spatial-shadow-sm: 0 1px 2px rgba(38, 40, 32, 0.06);
+    --spatial-shadow-md: 0 10px 30px -14px rgba(38, 40, 32, 0.20);
+    --spatial-shadow-lg: 0 24px 60px -22px rgba(38, 40, 32, 0.24);
+    --spatial-ring: 0 0 0 1px rgba(138, 108, 71, 0.20);
+}
+
+/* --- Typography ---------------------------------------------------------- */
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+/* --- Motion preference --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* ========================================================================
+   END DESIGN TOKENS
+   ======================================================================== */

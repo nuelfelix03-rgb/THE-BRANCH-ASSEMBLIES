@@ -1,0 +1,543 @@
+/* ==========================================================================
+   THE BRANCH ASSEMBLIES CMS — SPATIAL COMPONENTS
+   ==========================================================================
+   Component layer for the dark charcoal / warm brass spatial theme.
+   Loads after Bootstrap and style.css. It only overrides presentation —
+   no layout structure or behaviour is defined here.
+   ======================================================================== */
+
+/* --- Global surfaces ----------------------------------------------------- */
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+::selection {
+    background: rgba(180, 145, 95, 0.30);
+    color: #F5F3EB;
+}
+
+/* Bootstrap semantic helpers mapped onto the brass palette */
+.text-primary { color: rgba(var(--bs-primary-rgb), 1) !important; }
+.bg-primary { background-color: rgba(var(--bs-primary-rgb), 1) !important; }
+
+.border-primary-soft { border-color: var(--color-border-strong) !important; }
+
+.bg-secondary-accent-bg {
+    background: var(--color-bg-secondary) !important;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.bg-secondary-accent {
+    background-color: var(--color-secondary-soft) !important;
+}
+
+.text-secondary-accent { color: var(--color-secondary-accent) !important; }
+
+.soft {
+    background-color: var(--color-primary-soft) !important;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-primary {
+    color: #171812 !important;
+    box-shadow: var(--spatial-shadow-sm);
+}
+
+.btn-primary:hover {
+    color: #14150F !important;
+    box-shadow: 0 10px 24px -12px rgba(180, 145, 95, 0.65);
+}
+
+.btn-outline-primary {
+    color: var(--color-secondary-accent);
+    border-color: rgba(180, 145, 95, 0.45);
+}
+
+.btn-outline-primary:hover {
+    background: var(--color-primary-accent);
+    border-color: var(--color-primary-accent);
+    color: #171812;
+}
+
+.btn-outline-secondary {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary-accent);
+    color: var(--color-secondary-accent);
+}
+
+.btn-outline-info,
+.btn-outline-danger {
+    color: var(--color-secondary-accent);
+    border-color: rgba(180, 145, 95, 0.40);
+}
+
+.btn-outline-info:hover,
+.btn-outline-danger:hover {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary-accent);
+    color: var(--color-secondary-accent);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.page-link:focus-visible {
+    outline: 2px solid var(--color-secondary-accent);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* --- Navigation ---------------------------------------------------------- */
+
+.sidebar {
+    background: linear-gradient(180deg, #15160F 0%, #131409 55%, #171812 100%);
+    border-right: 1px solid var(--color-border);
+}
+
+.sidebar .nav-link {
+    border-radius: 10px;
+    margin: 2px 8px;
+    padding: 10px 14px;
+    border-left: 2px solid transparent;
+    color: rgba(233, 231, 222, 0.72);
+}
+
+.sidebar .nav-link i { margin-right: 10px; width: 20px; text-align: center; }
+
+.sidebar .nav-link:hover {
+    color: var(--color-text);
+    background: var(--color-primary-soft);
+    border-left-color: rgba(180, 145, 95, 0.55);
+}
+
+.sidebar .nav-link.active {
+    color: #F5F3EB;
+    background: linear-gradient(90deg, rgba(180, 145, 95, 0.20), rgba(180, 145, 95, 0.04));
+    border-left-color: var(--color-primary-accent);
+}
+
+.sidebar .nav-link.active::before {
+    background: var(--color-secondary-accent);
+    box-shadow: 0 0 10px rgba(208, 174, 122, 0.55);
+    animation: none;
+}
+
+.navbar {
+    background: var(--navbar-bg) !important;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.navbar.fixed-top {
+    background: rgba(23, 24, 18, 0.82) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar .nav-link {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--color-secondary-accent);
+}
+
+.theme-toggle {
+    border-color: rgba(180, 145, 95, 0.45);
+    color: var(--color-secondary-accent);
+}
+
+.theme-toggle:hover {
+    color: #171812;
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.hero-spatial {
+    position: relative;
+    overflow: hidden;
+    padding-top: 3.5rem !important;
+    background:
+        radial-gradient(1100px 560px at 82% -12%, rgba(180, 145, 95, 0.16), transparent 62%),
+        radial-gradient(900px 520px at 4% 114%, rgba(208, 174, 122, 0.10), transparent 60%),
+        linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg) 100%);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero-spatial::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(233, 231, 222, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233, 231, 222, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
+    pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-primary-soft);
+    color: var(--color-secondary-accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+}
+
+.hero-subtext {
+    max-width: 46ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+}
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background:
+        radial-gradient(circle at 50% 45%, rgba(180, 145, 95, 0.12), transparent 62%),
+        var(--color-bg-secondary);
+    box-shadow: var(--spatial-shadow-lg);
+    overflow: hidden;
+}
+
+.hero-visual::before,
+.hero-visual::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(180, 145, 95, 0.18);
+    pointer-events: none;
+}
+
+.hero-visual::before {
+    width: 64%;
+    aspect-ratio: 1;
+}
+
+.hero-visual::after {
+    width: 86%;
+    aspect-ratio: 1;
+    border-color: rgba(233, 231, 222, 0.06);
+}
+
+.spatial-badge {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 2.25rem 2.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-glass);
+    border: 1px solid var(--color-glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--spatial-shadow-md);
+}
+
+.spatial-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-secondary-accent);
+    box-shadow: inset 0 1px 0 rgba(233, 231, 222, 0.06);
+}
+
+.spatial-card {
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, rgba(233, 231, 222, 0.04), rgba(233, 231, 222, 0.015));
+    border: 1px solid var(--color-border);
+    box-shadow: var(--spatial-shadow-sm);
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-border-strong);
+}
+
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* --- Cards & depth ------------------------------------------------------- */
+
+.card {
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.card.card-glass {
+    background:
+        linear-gradient(180deg, rgba(233, 231, 222, 0.035), rgba(233, 231, 222, 0.008)),
+        var(--color-glass);
+    border: 1px solid var(--color-glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.card.card-elevated {
+    box-shadow: var(--spatial-shadow-md);
+}
+
+.card.card-elevated:hover {
+    box-shadow: var(--spatial-shadow-md), var(--spatial-ring);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.card-img-top {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.truncate-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- Church hero banner (dashboard / membership) ------------------------- */
+
+.church-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-strong);
+    background:
+        radial-gradient(900px 420px at 86% -10%, rgba(180, 145, 95, 0.18), transparent 62%),
+        linear-gradient(140deg, #1F211B 0%, #171812 58%, #1B1A13 100%);
+    box-shadow: var(--spatial-shadow-md), inset 0 1px 0 rgba(233, 231, 222, 0.05);
+}
+
+.church-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 24% 18%, rgba(208, 174, 122, 0.10), transparent 55%);
+    animation: none;
+}
+
+.church-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 130%, rgba(180, 145, 95, 0.12), transparent 62%);
+    pointer-events: none;
+}
+
+.church-hero-content { position: relative; z-index: 1; }
+
+.church-hero-icon {
+    font-size: 2.75rem;
+    background: linear-gradient(135deg, #D0AE7A, #8A6C47);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    animation: none;
+}
+
+.church-hero-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #F1EFE6 12%, #D0AE7A 92%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.church-hero-text {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    max-width: 560px;
+    margin: 0 auto 12px;
+}
+
+.church-hero-meta {
+    font-size: 0.85rem;
+    color: var(--color-text-faint);
+}
+
+.church-hero-meta span { margin: 0 10px; }
+
+/* --- Dropdowns & notifications ------------------------------------------- */
+
+.dropdown-menu {
+    background: var(--color-raised);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--spatial-shadow-md);
+}
+
+.dropdown-item {
+    color: var(--color-text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: var(--color-primary-soft);
+    color: var(--color-secondary-accent);
+}
+
+.dropdown-header { color: var(--color-text-muted); }
+.dropdown-divider { border-color: var(--color-border); }
+
+/* --- Forms --------------------------------------------------------------- */
+
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.form-control::placeholder { color: var(--color-text-faint); opacity: 1; }
+
+.form-select option {
+    background: var(--color-raised);
+    color: var(--color-text);
+}
+
+/* --- Tables -------------------------------------------------------------- */
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--color-text);
+    --bs-table-border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.table > :not(caption) > * > * {
+    border-bottom-color: var(--color-border);
+}
+
+/* --- Badges & pagination ------------------------------------------------- */
+
+.badge.bg-primary { color: #171812 !important; }
+
+.pagination .page-link {
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+.pagination .page-item.active .page-link {
+    color: #171812;
+}
+
+/* --- Alerts -------------------------------------------------------------- */
+
+.alert {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.app-footer {
+    background: var(--footer-bg);
+    color: var(--color-text-faint);
+    border-top: 1px solid var(--color-border);
+}
+
+/* --- Auth screens -------------------------------------------------------- */
+
+.login-page {
+    background:
+        radial-gradient(800px 460px at 78% 8%, rgba(180, 145, 95, 0.16), transparent 62%),
+        linear-gradient(160deg, #171812 0%, #121309 100%);
+}
+
+.login-page::before {
+    background: radial-gradient(circle at 50% 55%, rgba(180, 145, 95, 0.10) 0%, transparent 62%);
+}
+
+.login-page::after { animation: none; opacity: 0.55; }
+
+.login-card {
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--spatial-shadow-lg);
+}
+
+/* --- Small screens ------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    .hero-spatial { padding-top: 3rem !important; }
+    .hero-visual { min-height: 240px; margin-top: 1rem; }
+}
+
+@media (max-width: 575.98px) {
+    .church-hero { padding: 40px 20px; }
+    .spatial-badge { padding: 1.5rem 1.75rem; }
+}

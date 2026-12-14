@@ -17,7 +17,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-medium">Day of Week</label>
                         <select name="day_of_week" class="form-select">
-                            {% for i, d in days %}<option value="{{ i }}">{{ d }}</option>{% endfor %}
+                            {% for d in days %}<option value="{{ loop.index0 }}">{{ d }}</option>{% endfor %}
                         </select>
                     </div>
                     <div class="row mb-3">

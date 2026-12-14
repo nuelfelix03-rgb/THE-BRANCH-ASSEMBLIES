@@ -1,26 +1,33 @@
 {% extends "base.html" %}
-{% block title %}Reports & Analytics - {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}{% endblock %}
+{% block title %}Reports &amp; Analytics - {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}{% endblock %}
 {% block content %}
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Reports & Analytics</h4>
+    <h4 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Reports &amp; Analytics</h4>
 </div>
 
-<div class="row g-3 mb-4">
+{% set stats_cards = [
+    ('bi-people', 'Total Members', stats.total_members, 'Active members'),
+    ('bi-calendar-check', "Today's Attendance", stats.today_attendance, 'Present today'),
+    ('bi-calendar-week', 'Week Attendance', stats.week_attendance, 'This week'),
+    ('bi-balloon', 'Birthdays (Month)', stats.birthdays_this_month, 'This month'),
+    ('bi-person-plus', 'New Members (Month)', stats.new_members, 'Joined this month'),
+    ('bi-calendar-event', 'Upcoming Events', stats.upcoming_events, 'Scheduled')
+] %}
 
-    {% for key, label, value, subtitle in stats_summary %}
+<div class="row g-3 mb-4">
+    {% for icon, label, value, subtitle in stats_cards %}
     <div class="col-md-4 col-6">
         <div class="card card-elevated card-glass text-center p-4 h-100">
             <div class="stat-icon mb-3">
-                <i class="{{ icon }}" style="color:var(--color-primary-accent);"></i>
+                <i class="bi {{ icon }} fs-4" style="color:var(--color-primary-accent);"></i>
             </div>
-            <div class="stat-label small text-muted mb-2">{{ label }}</div>
-            <div class="stat-value h2 fw-bold">{{ value }}</div>
-            <div class="text-muted small">{{ subtitle }}</div>
+            <div class="stat-label small text-muted mb-1">{{ label }}</div>
+            <div class="stat-value h2 fw-bold mb-0">{{ value }}</div>
+            <div class="text-muted small mt-1">{{ subtitle }}</div>
         </div>
     </div>
     {% endfor %}
-
 </div>
 
 <div class="row">
@@ -42,7 +49,7 @@
             <div class="card-body p-4">
                 <h5 class="mb-3"><i class="bi bi-calendar-check me-2"></i>Attendance Reports</h5>
                 <p class="text-muted small">Analyze attendance patterns, service trends, and percentages.</p>
-                <a href="{{ url_for('reports.attendance_report') }}" class="btn btn-success btn-sm">
+                <a href="{{ url_for('reports.attendance_report') }}" class="btn btn-primary btn-sm">
                     <i class="bi bi-eye me-1"></i> View Attendance Report
                 </a>
             </div>
@@ -61,30 +68,29 @@
             <div class="card-body">
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <div class="d-flex align-items-center p-3 border rounded">
-                            <i class="bi bi-people fs-3 me-3 text-primary"></i>
+                        <div class="d-flex align-items-center flex-wrap gap-2 p-3 border rounded">
+                            <i class="bi bi-people fs-3 me-2 text-primary"></i>
                             <div class="flex-grow-1">
                                 <h6 class="mb-0">Export Members</h6>
                                 <small class="text-muted">Download all member records</small>
                             </div>
                             <div class="btn-group btn-group-sm">
                                 <a href="{{ url_for('reports.export_members_csv') }}" class="btn btn-outline-primary">CSV</a>
-                                <a href="{{ url_for('reports.export_members_excel') }}" class="btn btn-outline-success">Excel</a>
-                                <a href="{{ url_for('reports.export_members_pdf') }}" class="btn btn-outline-danger">PDF</a>
+                                <a href="{{ url_for('reports.export_members_excel') }}" class="btn btn-outline-primary">Excel</a>
+                                <a href="{{ url_for('reports.export_members_pdf') }}" class="btn btn-outline-primary">PDF</a>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="d-flex align-items-center p-3 border rounded">
-                            <i class="bi bi-calendar-check fs-3 me-3 text-success"></i>
+                        <div class="d-flex align-items-center flex-wrap gap-2 p-3 border rounded">
+                            <i class="bi bi-calendar-check fs-3 me-2 text-primary"></i>
                             <div class="flex-grow-1">
                                 <h6 class="mb-0">Export Attendance</h6>
                                 <small class="text-muted">Download all attendance records</small>
                             </div>
                             <div class="btn-group btn-group-sm">
                                 <a href="{{ url_for('reports.export_attendance_csv') }}" class="btn btn-outline-primary">CSV</a>
-                                <a href="{{ url_for('reports.export_attendance_excel') }}" class="btn btn-outline-success">Excel</a>
-                                <a href="{{ url_for('reports.export_attendance_pdf') }}" class="btn btn-outline-danger">PDF</a>
+                                <a href="{{ url_for('reports.export_attendance_excel') }}" class="btn btn-outline-primary">Excel</a>
                             </div>
                         </div>
                     </div>

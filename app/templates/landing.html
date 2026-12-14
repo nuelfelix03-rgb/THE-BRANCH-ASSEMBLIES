@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="theme-color" content="#737D70">
+    <meta name="theme-color" content="#171812">
     <title>{{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/design-tokens.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/spatial-components.css') }}" rel="stylesheet">
 </head>
 <body>
 
@@ -18,7 +19,7 @@
         <span><i class="bi bi-motion-reduce me-1"></i> Reduced motion active</span>
     </div>
 
-    <nav class="navbar navbar-expand-lg border-bottom border-primary-soft fixed-top" style="background: var(--color-bg); padding: 1rem 0;">
+    <nav class="navbar navbar-expand-xl border-bottom border-primary-soft fixed-top" style="background: var(--color-bg); padding: 1rem 0;">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}" style="font-family: 'Manrope', sans-serif;">
                 {% if church_logo %}
@@ -215,7 +216,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/spatial-interactions.js') }}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

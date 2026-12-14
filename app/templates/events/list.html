@@ -2,14 +2,38 @@
 {% block title %}Events - {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}{% endblock %}
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <h4 class="mb-0"><i class="bi bi-calendar-event me-2"></i>Events</h4>
-    <div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('events.calendar') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-calendar3"></i> Calendar View
+        </a>
         {% if current_user.role != 'member' %}
         <a href="{{ url_for('events.add_event') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg"></i> Add Event
         </a>
         {% endif %}
+    </div>
+</div>
+
+<div class="card card-glass mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-2 align-items-end">
+            <div class="col-md-9">
+                <label class="form-label small fw-medium">Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Events</option>
+                    <option value="Upcoming" {% if status_filter == 'Upcoming' %}selected{% endif %}>Upcoming</option>
+                    <option value="Ongoing" {% if status_filter == 'Ongoing' %}selected{% endif %}>Ongoing</option>
+                    <option value="Completed" {% if status_filter == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Cancelled" {% if status_filter == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm flex-grow-1"><i class="bi bi-funnel"></i> Filter</button>
+                <a href="{{ url_for('events.list_events') }}" class="btn btn-outline-secondary btn-sm">Clear</a>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -19,30 +43,34 @@
     {% for event in events.items %}
     <div class="col-md-6 col-lg-4">
         <div class="card card-elevated card-glass h-100">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="flex-grow-1">
-                        <div class="d-flex mb-2">
-                            <div class="me-2">
-                                <div class="badge bg-primary bg-opacity-10 text-primary rounded-pill small">
-                                    {{ event.start_date.strftime('%d') }}
-                                </div>
-                                <small class="text-muted">{{ event.start_date.strftime('%b') }}</small>
-                            </div>
-                            <span class="badge bg-{{ 'success' if event.status == 'Upcoming' else 'warning' if event.status == 'Ongoing' else 'secondary' if event.status == 'Completed' else 'danger' }} bg-opacity-10 text-{{ 'success' if event.status == 'Upcoming' else 'warning' if event.status == 'Ongoing' else 'secondary' if event.status == 'Completed' else 'danger' }} fw-medium small ms-2">{{ event.status }}</span>
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center">
+                        <div class="text-center me-3">
+                            <div class="h4 fw-bold mb-0 text-primary">{{ event.start_date.strftime('%d') }}</div>
+                            <small class="text-muted text-uppercase">{{ event.start_date.strftime('%b') }}</small>
                         </div>
-                        <h5 class="card-title mb-2">{{ event.name }}</h5>
-                        <p class="card-text text-muted small mb-1">
-                            <i class="bi bi-clock me-1"></i>{{ event.start_date.strftime('%I:%M %p') }}
-                            {% if event.end_date %}- {{ event.end_date.strftime('%I:%M %p') }}{% endif %}
-                        </p>
-                        {% if event.venue %}<p class="card-text text-muted small"><i class="bi bi-geo-alt me-1"></i> {{ event.venue }}</p>{% endif %}
+                        <span class="badge bg-{{ 'success' if event.status == 'Upcoming' else 'warning' if event.status == 'Ongoing' else 'secondary' if event.status == 'Completed' else 'danger' }} bg-opacity-10 text-{{ 'success' if event.status == 'Upcoming' else 'warning' if event.status == 'Ongoing' else 'secondary' if event.status == 'Completed' else 'danger' }} fw-medium">{{ event.status }}</span>
                     </div>
-                    <div class="mt-2 text-end">
-                        <a href="{{ url_for('events.view_event', id=event.id) }}" class="text-decoration-none small" style="color:var(--color-primary-accent);">
-                            <i class="bi bi-eye me-1"></i> View Details
-                        </a>
+                </div>
+
+                <h5 class="card-title mb-2">{{ event.name }}</h5>
+                <p class="card-text text-muted small mb-1">
+                    <i class="bi bi-clock me-1"></i>{{ event.start_date.strftime('%I:%M %p') }}
+                    {% if event.end_date %}&ndash; {{ event.end_date.strftime('%b %d, %I:%M %p') }}{% endif %}
+                </p>
+                {% if event.venue %}<p class="card-text text-muted small mb-1"><i class="bi bi-geo-alt me-1"></i>{{ event.venue }}</p>{% endif %}
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                    <a href="{{ url_for('events.view_event', id=event.id) }}" class="small text-decoration-none" style="color:var(--color-primary-accent);">
+                        <i class="bi bi-eye me-1"></i> View Details
+                    </a>
+                    {% if current_user.role != 'member' %}
+                    <div class="d-flex gap-1">
+                        <a href="{{ url_for('events.edit_event', id=event.id) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit event"><i class="bi bi-pencil"></i></a>
+                        <a href="{{ url_for('events.delete_event', id=event.id) }}" class="btn btn-sm btn-outline-danger btn-delete" aria-label="Delete event"><i class="bi bi-trash"></i></a>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -52,9 +80,11 @@
 </div>
 
 {% else %}
-<div class="text-center py-5">
-    <i class="bi bi-calendar-event fs-1 text-muted mb-3"></i>
-    <p class="text-muted">No events found.</p>
+<div class="card card-glass">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-calendar-event fs-1 text-muted mb-3"></i>
+        <p class="text-muted mb-0">No events found.</p>
+    </div>
 </div>
 {% endif %}
 

@@ -18,7 +18,7 @@
                     {% endif %}
                 </div>
                 <h5 class="fw-bold">{{ member.full_name() if member else current_user.username }}</h5>
-                <p class="text-muted small mb-2">{{ member.profession if member else (current_user.position or 'Member') }}</p>
+                <p class="text-muted small mb-2">{{ (member.profession or 'Member') if member else (current_user.position or 'Member') }}</p>
                 {% if member and member.member_id %}
                 <span class="badge bg-primary bg-opacity-10 text-primary fw-medium">ID: {{ member.member_id }}</span>
                 {% endif %}
@@ -127,7 +127,6 @@
                 </div>
             </div>
         </div>
-        {% endif %}
         {% endif %}
         {% if current_user.role == 'super_admin' %}
         <div class="card card-elevated card-glass mb-4">
