@@ -3,105 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="theme-color" content="#C8102E">
-    <title>{{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L Management" }}</title>
+    <meta name="theme-color" content="#737D70">
+    <title>{{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    <style>
-        :root {
-            --brand-red: #C8102E;
-            --brand-orange: #F45A1D;
-            --brand-gold: #FF9F1C;
-            --brand-grad: linear-gradient(135deg, #C8102E, #F45A1D);
-        }
-        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
-        .navbar { background: #0a0a0a !important; border-bottom: 1px solid rgba(200,16,46,0.15); }
-        .hero {
-            background: linear-gradient(135deg, #0a0a0a 0%, #140000 40%, #1a0500 70%, #0a0a0a 100%);
-            color: white;
-            padding: 80px 0;
-            position: relative;
-        }
-        .hero-canvas-wrap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .hero-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
-        @media (prefers-reduced-motion: reduce) {
-            .hero-canvas-wrap { display: none; }
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(200,16,46,0.08) 0%, transparent 60%);
-            pointer-events: none;
-        }
-        .hero-logo { width: 72px; height: 72px; margin-bottom: 16px; }
-        .hero h1 {
-            background: linear-gradient(135deg, #C8102E, #F45A1D, #FF9F1C);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800;
-        }
-        .feature-card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-            height: 100%;
-            position: relative;
-            overflow: hidden;
-        }
-        .feature-card::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 4px; height: 100%;
-            background: var(--brand-grad);
-        }
-        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-        .feature-icon { font-size: 2.5rem; background: var(--brand-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        footer { background: #0a0a0a; color: rgba(255,255,255,0.5); padding: 30px 0; border-top: 1px solid rgba(200,16,46,0.1); }
-        .btn-brand {
-            background: var(--brand-grad);
-            border: none;
-            color: #fff;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        .btn-brand:hover { box-shadow: 0 0 18px rgba(200,16,46,0.4); transform: translateY(-1px); color: #fff; }
-        .btn-outline-brand {
-            color: var(--brand-red);
-            border-color: var(--brand-red);
-        }
-        .btn-outline-brand:hover {
-            background: var(--brand-grad);
-            border-color: transparent;
-            color: #fff;
-        }
-        @media (max-width: 575.98px) {
-            .hero { padding: 50px 0; }
-            .hero h1 { font-size: 1.75rem; }
-            .feature-icon { font-size: 2rem; }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/design-tokens.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <!-- Reduced motion indicator -->
+    <div id="reduced-motion-preference" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-bg);border:1px solid var(--color-support-neutral);padding:0.5rem 1rem;border-radius:0.375rem;display:none;">
+        <span><i class="bi bi-motion-reduce me-1"></i> Reduced motion active</span>
+    </div>
+
+    <nav class="navbar navbar-expand-lg border-bottom border-primary-soft fixed-top" style="background: var(--color-bg); padding: 1rem 0;">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}">
+            <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}" style="font-family: 'Manrope', sans-serif;">
                 {% if church_logo %}
-                <img src="{{ url_for('main.uploaded_file', filename='uploads/' + church_logo) }}" alt="" style="height:32px;width:32px;object-fit:cover;" class="me-2 rounded-circle">
+                <img src="{{ url_for('main.uploaded_file', filename='uploads/' + church_logo) }}" alt="" style="height:32px;width:32px;object-fit:cover;border-radius:50%;margin-right:0.75rem;border:2px solid var(--color-primary-accent);">
                 {% endif %}
                 {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}
             </a>
@@ -109,129 +30,192 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="landingNav">
-                <div class="ms-auto d-flex gap-2 mt-2 mt-lg-0">
-                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-brand flex-fill"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a>
-                    <a href="{{ url_for('auth.register') }}" class="btn btn-brand flex-fill"><i class="bi bi-person-plus me-1"></i> Register</a>
-                </div>
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('members.list_members') }}">Members</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('attendance.list_attendance') }}">Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('ministries.list_ministries') }}">Ministries</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('events.list_events') }}">Events</a></li>
+                    {% if current_user.role != 'member' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('announcements.list_announcements') }}">Announcements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('church_info.list_info') }}">Church Info</a></li>
+                    {% endif %}
+                </ul>
+                {% if current_user.is_authenticated %}
+                <span class="navbar-text mt-2 mt-lg-0">
+                    Welcome, {{ current_user.username }}!
+                </span>
+                {% endif %}
             </div>
         </div>
     </nav>
 
-    <section class="hero text-center">
-        <div class="hero-canvas-wrap">
-            <canvas id="hero-webgl"></canvas>
-        </div>
-        <div class="container position-relative">
-            {% if church_logo %}
-            <img src="{{ url_for('main.uploaded_file', filename='uploads/' + church_logo) }}" alt="" class="hero-logo rounded-circle" style="object-fit:cover;">
-            {% endif %}
-            <h1 class="display-4 fw-bold mb-3">{{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}</h1>
-            {% if church_settings.welcome_message %}
-            <p class="lead mb-4" style="color:rgba(255,255,255,0.7);">{{ church_settings.welcome_message }}</p>
-            {% endif %}
-            <p class="lead mb-4" style="color:rgba(255,255,255,0.6);">Manage your church community — members, attendance, ministries, and more.</p>
-            <a href="{{ url_for('auth.register') }}" class="btn btn-brand btn-lg px-5">Get Started</a>
-        </div>
-    </section>
-
-    <section class="py-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card feature-card p-4 text-center">
-                        <div class="feature-icon mb-3"><i class="bi bi-people"></i></div>
-                        <h5>Member Management</h5>
-                        <p class="text-muted">Track member information, contact details, ministry assignments, and membership status.</p>
+    <!-- Hero Section -->
+    <section class="hero hero-spatial py-5 px-0">
+        <div class="container px-4 py-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 order-lg-1">
+                    <div class="hero-content">
+                        <span class="hero-label mb-3"><i class="bi bi-church me-2"></i> {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}</span>
+                        <h1 class="hero-title mb-3" style="font-family: 'Manrope', sans-serif;">Welcome to Our Community</h1>
+                        {% if church_settings.welcome_message %}
+                        <p class="hero-subtext mb-4" style="color:var(--color-support-secondary);">{{ church_settings.welcome_message }}</p>
+                        {% endif %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 me-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Log In
+                        </a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="bi bi-person-plus me-2"></i> Register
+                        </a>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card feature-card p-4 text-center">
-                        <div class="feature-icon mb-3"><i class="bi bi-calendar-check"></i></div>
-                        <h5>Attendance Tracking</h5>
-                        <p class="text-muted">Record and analyze attendance for services, meetings, and special programs.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card feature-card p-4 text-center">
-                        <div class="feature-icon mb-3"><i class="bi bi-building"></i></div>
-                        <h5>Ministries & Events</h5>
-                        <p class="text-muted">Manage church departments, ministries, events, and send announcements.</p>
+                <div class="col-lg-6 order-lg-2">
+                    <div class="hero-visual">
+                        <!-- Subtle spatial badge instead of Three.js canvas -->
+                        <div class="spatial-badge text-center">
+                            <div class="spatial-icon">
+                                <i class="bi bi-building fs-1" style="color:var(--color-primary-accent);"></i>
+                            </div>
+                            <small class="text-muted mt-3">Premium Church CMS</small>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="text-center">
-        <div class="container">
-            <p class="mb-0">&copy; {{ now().year if now else '2026' }} {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}. All rights reserved.</p>
+    <!-- Core Features Section -->
+    <section class="py-5">
+        <div class="container px-4">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-elevated card-glass text-center p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-people fs-1" style="color:var(--color-primary-accent);"></i>
+                        </div>
+                        <h5>Member Management</h5>
+                        <p class="text-muted small mt-2">Track member information, contact details, ministry assignments, and membership status.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-elevated card-glass text-center p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-calendar-check fs-1" style="color:var(--color-primary-accent);"></i>
+                        </div>
+                        <h5>Attendance Tracking</h5>
+                        <p class="text-muted small mt-2">Record and analyze attendance for services, meetings, and special programs.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-elevated card-glass text-center p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-building fs-1" style="color:var(--color-primary-accent);"></i>
+                        </div>
+                        <h5>Ministries & Events</h5>
+                        <p class="text-muted small mt-2">Manage church departments, ministries, events, and send announcements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-5 bg-secondary-accent-bg">
+        <div class="container px-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="spatial-card p-4">
+                        <h4 class="mb-3">Streamlined Church Management</h4>
+                        <p class="text-muted small">A modern, intuitive platform for managing your entire church community — from membership to attendance to communications.</p>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Member & attendance tracking</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Ministry & event management</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Announcements & messaging</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> QR check-in & reports</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="spatial-card p-4">
+                        <h4 class="mb-3">Trusted by Communities</h4>
+                        <p class="text-muted small">Used by churches worldwide to manage growth, engagement, and community care with confidence and ease.</p>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Role-based access control</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Secure data handling</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Responsive on all devices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4" style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-support-neutral);">
+        <div class="container px-4">
+            <div class="row g-4">
+                <div class="col-6 col-sm-3 mb-3 mb-sm-0">
+                    <h6 class="text-uppercase small text-muted mb-3">The Branch Assemblies</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-muted small">About Us</a></li>
+                        <li><a href="#" class="text-muted small">Contact</a></li>
+                        <li><a href="#" class="text-muted small">Statement of Faith</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-3 mb-3 mb-sm-0">
+                    <h6 class="text-uppercase small text-muted mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="{{ url_for('main.dashboard') }}" class="text-muted small">Dashboard</a></li>
+                        <li><a href="{{ url_for('members.list_members') }}" class="text-muted small">Members</a></li>
+                        <li><a href="{{ url_for('attendance.list_attendance') }}" class="text-muted small">Attendance</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-3 mb-3 mb-sm-0">
+                    <h6 class="text-uppercase small text-muted mb-3">Connect</h6>
+                    <ul class="list-unstyled small">
+                        {% if church_settings.social_instagram %}
+                        <li><a href="{{ church_settings.social_instagram }}" target="_blank" class="text-muted small"><i class="bi bi-instagram me-1"></i> Instagram</a></li>
+                        {% endif %}
+                        {% if church_settings.social_facebook %}
+                        <li><a href="{{ church_settings.social_facebook }}" target="_blank" class="text-muted small"><i class="bi bi-facebook me-1"></i> Facebook</a></li>
+                        {% endif %}
+                        {% if church_settings.social_tiktok %}
+                        <li><a href="{{ church_settings.social_tiktok }}" target="_blank" class="text-muted small"><i class="bi bi-tiktok me-1"></i> TikTok</a></li>
+                        {% endif %}
+                        {% if church_settings.social_youtube %}
+                        <li><a href="{{ church_settings.social_youtube }}" target="_blank" class="text-muted small"><i class="bi bi-youtube me-1"></i> YouTube</a></li>
+                        {% endif %}
+                        {% if church_settings.social_telegram %}
+                        <li><a href="{{ church_settings.social_telegram }}" target="_blank" class="text-muted small"><i class="bi bi-telegram me-1"></i> Telegram</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-3 mb-3 mb-sm-0">
+                    <h6 class="text-uppercase small text-muted mb-3">Legal</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-muted small">Privacy Policy</a></li>
+                        <li><a href="#" class="text-muted small">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-3 small">
+                &copy; {{ now().year if now else '2026' }} {{ church_settings.church_name or "THE BRANCH ASSEMBLIES INT'L" }}. All rights reserved.
+            </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Reduced motion script -->
     <script>
-        (function () {
-            const canvas = document.getElementById('hero-webgl');
-            if (!canvas || !window.THREE) return;
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / Math.max(canvas.clientHeight, 1), 0.1, 1000);
-            const COLORS = [0xC8102E, 0xF45A1D, 0xFF9F1C, 0xFF6B35];
-            const COUNT = 180;
-            const positions = new Float32Array(COUNT * 3);
-            const colorAttr = new Float32Array(COUNT * 3);
-            const target = new THREE.Vector3();
-            const tmp = new THREE.Vector3();
-            const c = new THREE.Color();
-            for (let i = 0; i < COUNT; i++) {
-                target.set((Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2);
-                positions[i * 3] = target.x; positions[i * 3 + 1] = target.y; positions[i * 3 + 2] = target.z;
-                c.set(COLORS[Math.floor(Math.random() * COLORS.length)]); c.toArray(colorAttr, i * 3);
+        (function() {
+            const preference = document.getElementById('reduced-motion-preference');
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                preference.style.display = 'block';
             }
-            const geo = new THREE.BufferGeometry();
-            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            geo.setAttribute('color', new THREE.BufferAttribute(colorAttr, 3));
-            const mat = new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-            const points = new THREE.Points(geo, mat);
-            scene.add(points);
-            camera.position.set(0, 0, 6);
-            function resize() {
-                const w = canvas.clientWidth || window.innerWidth;
-                const h = canvas.clientHeight || window.innerHeight;
-                renderer.setSize(w, h);
-                camera.aspect = w / h;
-                camera.updateProjectionMatrix();
-            }
-            resize();
-            window.addEventListener('resize', resize);
-            const pos = geo.attributes.position;
-            function animate() {
-                if (document.hidden) return;
-                requestAnimationFrame(animate);
-                const arr = pos.array;
-                for (let i = 0; i < COUNT; i++) {
-                    const idx = i * 3;
-                    const y = arr[idx + 1] + 0.004;
-                    if (y > 1.6) {
-                        arr[idx] = (Math.random() - 0.5) * 2;
-                        arr[idx + 1] = (Math.random() - 0.5) * 2;
-                        arr[idx + 2] = (Math.random() - 0.5) * 2;
-                    } else { arr[idx + 1] = y; }
-                }
-                pos.needsUpdate = true;
-                renderer.render(scene, camera);
-            }
-            animate();
-            const loader = new THREE.TextureLoader();
-            loader.load('/static/branding/hero-logo.png', function (tex) {
-                const spriteMat = new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.55 });
-                const sprite = new THREE.Sprite(spriteMat);
-                sprite.scale.set(3.2, 3.2, 1);
-                scene.add(sprite);
-            });
         })();
     </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/spatial-interactions.js') }}"></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
